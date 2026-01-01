@@ -3,4 +3,4 @@
 set shell := ["fish", "-c"]
 
 dev:
-    nodemon index.js
+    nodemon main.js
