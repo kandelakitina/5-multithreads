@@ -37,3 +37,5 @@ performance.mark("With_workers start");
 await splitAndProcess(array);
 performance.mark("With_workers end");
 performance.measure("With_workers", "With_workers start", "With_workers end");
+
+performanceObserver.disconnect();

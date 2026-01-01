@@ -15,19 +15,22 @@ function splitArrayForCores(arr) {
 async function processChunks(chunks) {
 	const promises = chunks.map((chunk) => {
 		return new Promise((resolve) => {
-			const worker = new Worker("./worker.js", { chunk });
+			const worker = new Worker("./worker.js", { workerData: chunk });
 			worker.on("message", (result) => {
 				resolve(result);
+				worker.terminate();
 			});
 		});
 	});
 	const results = await Promise.all(promises);
-	const result = results.flat().length;
+	const result = results.reduce((sum, val) => sum + val, 0);
 	console.log(`Result with workers: ${result}`);
 	return result;
 }
 
 export async function splitAndProcess(arr) {
 	const chunks = splitArrayForCores(arr);
-	return await processChunks(chunks);
+	let result = await processChunks(chunks);
+	console.log(`Result with workers is: ${result}`);
+	return result;
 }
