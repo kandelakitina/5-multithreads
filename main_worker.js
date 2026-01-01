@@ -13,14 +13,16 @@ function splitArrayForCores(arr) {
 }
 
 async function processChunks(chunks) {
-	const results = [];
-	for (const chunk of chunks) {
-		const worker = new Worker("./worker.js");
-		worker.postMessage(chunk);
-		worker.on("message", (result) => {
-			results.push(result);
+	const promises = chunks.map(chunk => {
+		return new Promise((resolve) => {
+			const worker = new Worker("./worker.js");
+			worker.postMessage(chunk);
+			worker.on("message", (result) => {
+				resolve(result);
+			});
 		});
-	}
+	});
+	const results = await Promise.all(promises);
 	return results.flat();
 }
 

@@ -31,6 +31,6 @@ performance.measure("Cycling", "cycling start", "cycling end");
 
 // Workers
 performance.mark("With_workers start");
-splitAndProcess(array);
+await splitAndProcess(array);
 performance.mark("With_workers end");
 performance.measure("With_workers", "With_workers start", "With_workers end");
