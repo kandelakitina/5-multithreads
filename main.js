@@ -1,6 +1,15 @@
 import { PerformanceObserver, performance } from "node:perf_hooks";
 import { splitAndProcess } from "./main_worker.js";
 
+// Observer setup
+const performanceObserver = new PerformanceObserver((items) => {
+	items.getEntries().forEach((entry) => {
+		console.log(`${entry.name}: ${entry.duration}`);
+	});
+});
+performanceObserver.observe({ entryTypes: ["measure"] });
+
+// Create array
 function createArray(n) {
 	const array = [];
 	let i = 1;
@@ -10,19 +19,13 @@ function createArray(n) {
 	}
 	return array;
 }
-
 const array = createArray(300_000);
 
 export function findDivisibleByThree(arr) {
-	return arr.filter((num) => num % 3 === 0);
+	const result = arr.filter((num) => num % 3 === 0).length;
+	console.log(`Result of cycled calculation: ${result}`);
+	return result;
 }
-
-const performanceObserver = new PerformanceObserver((items) => {
-	items.getEntries().forEach((entry) => {
-		console.log(`${entry.name}: ${entry.duration}`);
-	});
-});
-performanceObserver.observe({ entryTypes: ["measure"] });
 
 performance.mark("cycling start");
 findDivisibleByThree(array);
